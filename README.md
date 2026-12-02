@@ -58,6 +58,44 @@ The launcher holds the dependency lock throughout the command.
 
 The package installs both `grindr-photo` and the generic alias `duplicate-photo`.
 
+### Measure accuracy on synthetic images
+
+From the repository root on managed Fedora:
+
+```bash
+runtime="$HOME/.local/share/duplicate-photos-detector"
+export PYTHONPATH="$PWD/src:$runtime/packages"
+export HF_HOME="$runtime/model-cache" HF_HUB_CACHE="$runtime/model-cache/hub"
+nice -n 15 ionice -c 3 flock -sn -E 75 --no-fork "$runtime/.dependency-update.lock" \
+  /usr/bin/python3 -S -B tools/benchmark_accuracy.py --output /tmp/duplicate-accuracy.json
+```
+
+In an environment where the project and its dependencies are already
+installed, run `python3 tools/benchmark_accuracy.py`. Add `--openclip` when
+the default model is already cached and the host has room for a separate CPU
+inference pass. The run uses offline mode, at most two configured compute
+threads, and one image per OpenCLIP inference. Run it outside other semantic
+workloads. The benchmark creates its own images and SQLite index in a private
+temporary directory and removes them at exit.
+
+The JSON includes explicit query/source labels, a corpus fingerprint and
+dependency versions. Calibration and test use disjoint scene families
+(8 and 12 source images). Each source yields eight duplicate variants.
+Each family also contributes a query with no duplicate in the gallery.
+Every query is compared to the full gallery of its split. A separately
+drawn scene in the same family is a hard negative.
+
+Threshold selection minimizes calibration false positives first, then
+maximizes true positives. Ties favor the existing default, then the first
+configuration in the listed grid. The JSON reports default and selected
+test confusion counts by category. OpenCLIP scores are also evaluated on
+pairs the detector did not accept, where they can only flag visual
+similarity for review. Peak RSS is per worker across both splits and
+includes its libraries. The detector's query time includes ranking, and
+its geometry is evaluated within that time. The small synthetic gallery
+fits within both candidate caps, so this run does not measure large-archive
+candidate loss.
+
 ### Index an archive
 
 ```bash
