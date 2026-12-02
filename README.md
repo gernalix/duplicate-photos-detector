@@ -246,3 +246,10 @@ systemctl --user enable --now duplicate-photos-detector-watch.service
 Run either the watcher or the periodic timer for one archive, not both. Machine-specific paths and activation remain local to Fedora.
 
 Installation, model caching, real-photo calibration and service activation require a separately authorized local-Fedora runtime task where the archive actually exists. Offline source validation neither performs those operations nor requires the retired C2/C3 roadmap.
+
+## Procedura per agenti
+
+1. **Prepara.** Apri `AGENTS.md` e `project-capsule.yaml` nella radice; verifica con `git status --short --branch` e `git rev-parse HEAD` quale sorgente stai leggendo.
+2. **Esegui.** Parti da immagini sintetiche per distinguere duplicati esatti, copie trasformate e falsi positivi. Verifica il modello e la libreria di embedding nel caso di una regressione della fase di indice. Per una libreria reale delimita la radice e il catalogo autorizzati. Convalida manualmente un campione di gruppi prima di qualsiasi azione sugli originali.
+3. **Valida.** Per una modifica esegui `mv-workflow plan --base origin/<ramo-canonico>` e `mv-workflow check --mapped --base origin/<ramo-canonico>` da quel worktree. Sostituisci `<ramo-canonico>` con il ramo indicato dal progetto. Se il piano segnala un percorso senza verifica, esegui il controllo pertinente definito nella capsula e registra il motivo della scelta. Per una regressione generale usa `mv-workflow check --select test_full`.
+4. **Registra.** Registra SHA, comando, exit code e prova osservata. Usa `PASS_LOCAL` per i controlli riusciti su Fedora. Riporta a parte il riscontro operativo eventualmente richiesto e il punto esatto da cui riprendere in caso di blocco.
