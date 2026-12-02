@@ -206,7 +206,7 @@ references:
   megavault: /home/daniele/MegaVault/megavault.sqlite
   c2: Historical-only reference; no dispatcher or lifecycle writes.
 freshness:
-  reviewed_commit: 1ad3d492b837594b10b7391e0678e6dbdc18a30c
+  reviewed_commit: 4d244613ac10ad91aa0222dd7f00527f11949eb7
   watch_paths:
   - src
   - tests
@@ -224,6 +224,8 @@ validation_hooks:
   cwd: .
   safe: true
 change_verification:
+- paths: ["README.md", "AGENTS.md"]
+  commands: [lint]
 - paths:
   - src/*
   - tests/*
