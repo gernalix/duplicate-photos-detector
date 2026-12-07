@@ -4,6 +4,17 @@ Local reverse-image matcher for a personal photo archive. It is designed for cas
 
 The tool does **not** identify people and does **not** perform face recognition. It answers the narrower question: “Have I already seen this same underlying image, or something visually similar?”
 
+## Find the right section
+
+| If you need to… | Read |
+| --- | --- |
+| Interpret a match | [Matching pipeline and result classes](#matching-pipeline), plus [timestamp limits](#first-seen-timestamps) when reporting when it appeared. |
+| Find a duplicate or all strong occurrences | [Find](#find-whether-a-query-image-already-exists) or [group](#group-every-strong-occurrence); [similar](#ask-only-for-nearest-visual-candidates) is not proof of a duplicate. |
+| Review a borderline match | [Private diagnostics](#generate-visual-diagnostics) and [thresholds](#thresholds). |
+| Keep the index current without busy polling | [Incremental indexing](#keep-the-index-updated) and [Fedora templates](#fedora-indexing). Use one trigger per archive. |
+| Check accuracy or cost without real photos | [Synthetic benchmark](#measure-accuracy-on-synthetic-images) and [tests](#tests). |
+| Change source or install anything | [Agent procedure](#procedura-per-agenti) and [privacy](#privacy); [install](#install) is separate from tests. |
+
 ## Matching pipeline
 
 1. **SHA-256** — exact byte-for-byte duplicates.

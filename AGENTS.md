@@ -12,4 +12,4 @@ Keep the project local-first and narrow.
 - For a mostly static archive, prefer one-shot incremental indexing from a 5-minute user-systemd timer (or an importer post-success hook) over an always-on polling service.
 - If thresholds are tuned from real local photos, commit only aggregate threshold/test results, never private filenames or image contents.
 
-Per diagnosi, verifiche e passaggio di consegne consulta la [procedura per agenti](README.md#procedura-per-agenti).
+Use the [task index](README.md#find-the-right-section) to read the relevant procedure without loading the complete manual. Preserve the [local verification and handoff](README.md#procedura-per-agenti).
